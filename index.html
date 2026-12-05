@@ -1456,11 +1456,34 @@
       }
 
       let monetagScriptLoaded = false;
+      const AD_COOLDOWN_KEY = 'gmailku_monetag_last_trigger_v1';
+      const AD_COOLDOWN_MS = 3 * 60 * 1000; // 5 menit
+
       function triggerMinetagAd() {
-        // Iklan hanya dijalankan dari tombol Download, Saluran WhatsApp, dan Komunitas WhatsApp
+        // Maksimal satu pemicu iklan setiap 5 menit, termasuk setelah halaman dimuat ulang.
+        const now = Date.now();
+        let lastTrigger = 0;
+
+        try {
+          lastTrigger = Number(localStorage.getItem(AD_COOLDOWN_KEY) || 0);
+        } catch (err) {
+          lastTrigger = 0;
+        }
+
+        if (lastTrigger && now - lastTrigger < AD_COOLDOWN_MS) {
+          return; // Masih dalam jeda 5 menit; navigasi utama tetap dilanjutkan.
+        }
+
+        try {
+          localStorage.setItem(AD_COOLDOWN_KEY, String(now));
+        } catch (err) {
+          // Jika localStorage dibatasi, cooldown tetap berlaku selama halaman ini terbuka.
+        }
+
         if (CONFIG.monetagDirectUrl && CONFIG.monetagDirectUrl.trim() !== '') {
           window.open(CONFIG.monetagDirectUrl.trim(), '_blank', 'noopener,noreferrer');
         }
+
         if (CONFIG.monetagScriptUrl && CONFIG.monetagScriptUrl.trim() !== '' && !monetagScriptLoaded) {
           monetagScriptLoaded = true;
           const adScript = document.createElement('script');

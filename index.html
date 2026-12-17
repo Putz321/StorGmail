@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="GmailKu adalah platform setoran Gmail amanah nomor #1 dan terpercaya, dengan sistem rekap transparan. Pantau riwayat storan, transaksi, dan saldo akun dengan lebih mudah.">
+    <meta name="description" content="GmailKu Adalah Platform Setoran Gmail Amanah Nomor #1 Dan Terpercaya, Dengan Sistem Rekap Transparan. Pantau Riwayat Storan, Transaksi, Dan Saldo Akun Dengan Lebih Mudah.">
     <meta name="keywords" content="Storan Gmail, GmailKu, Stor Gmail, setoran Gmail, platform storan Gmail, riwayat storan Gmail, saldo GmailKu">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
@@ -17,12 +17,12 @@
     <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="GmailKu">
     <meta property="og:title" content="GmailKu – Storan Gmail Amanah &amp; Terpercaya">
-    <meta property="og:description" content="GmailKu adalah platform setoran Gmail amanah nomor #1 dan terpercaya, dengan sistem rekap transparan. Pantau riwayat storan, transaksi, dan saldo akun dengan lebih mudah.">
+    <meta property="og:description" content="GmailKu Adalah Platform Setoran Gmail Amanah Nomor #1 Dan Terpercaya, Dengan Sistem Rekap Transparan. Pantau Riwayat Storan, Transaksi, Dan Saldo Akun Dengan Lebih Mudah.">
     <meta property="og:url" content="https://www.storgmail.my.id/">
     <meta property="og:image" content="https://www.storgmail.my.id/favicon-512.png">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="GmailKu – Storan Gmail Amanah &amp; Terpercaya">
-    <meta name="twitter:description" content="Platform setoran Gmail dengan sistem rekap transparan.">
+    <meta name="twitter:description" content="Platform Setoran Gmail Dengan Sistem Rekap Transparan.">
     <meta name="twitter:image" content="https://www.storgmail.my.id/favicon-512.png">
     <script type="application/ld+json">
     {
@@ -39,7 +39,7 @@
             "width": 512,
             "height": 512
           },
-          "description": "GmailKu adalah platform setoran Gmail amanah nomor #1 dan terpercaya, dengan sistem rekap transparan."
+          "description": "GmailKu Adalah Platform Setoran Gmail Amanah Nomor #1 Dan Terpercaya, Dengan Sistem Rekap Transparan."
         },
         {
           "@type": "WebSite",
@@ -394,6 +394,18 @@
             animation: modalIn 0.2s ease forwards;
         }
 
+        /* Live activity running text / marquee */
+        #live-activity-container { position:relative; display:block; width:100%; max-width:100%; overflow:hidden; pointer-events:none; }
+        #live-activity-container:empty { display:none; }
+        .live-activity-bar { position:relative; width:100%; height:34px; display:flex; align-items:center; gap:10px; overflow:hidden; padding:0 12px; color:#fff; background:#111827; border-bottom:2px solid #10b981; box-shadow:0 3px 12px rgba(0,0,0,.16); }
+        .live-activity-label { flex:0 0 auto; display:flex; align-items:center; gap:5px; color:#6ee7b7; font-size:10px; font-weight:900; letter-spacing:.08em; }
+        .live-activity-label:before { content:''; width:6px; height:6px; border-radius:50%; background:#34d399; box-shadow:0 0 8px #34d399; }
+        .live-activity-viewport { min-width:0; flex:1; overflow:hidden; white-space:nowrap; }
+        .live-activity-track { display:inline-flex; align-items:center; width:max-content; animation:liveActivityMarquee 34s linear infinite; will-change:transform; }
+        .live-activity-track span { flex:0 0 auto; padding-right:42px; color:#f8fafc; font-size:11px; font-weight:700; }
+        @keyframes liveActivityMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+        @media(prefers-reduced-motion:reduce) { .live-activity-track { animation:none; } }
+
         /* Performance: animasi composited, konten panjang dirender saat mendekati viewport. */
         .view-enter, .modal-enter, .reveal-item {
             backface-visibility: hidden;
@@ -457,12 +469,653 @@
           .gk-empty-state svg { width:min(36vw,108px); }
         }
         @media(prefers-reduced-motion:reduce) { .gk-vector-float { animation:none !important; } }
+
+        /* Panduan sistem storan: modal video */
+        #storan-guide-modal { position:fixed; inset:0; z-index:100010; display:none; align-items:center; justify-content:center; padding:16px; background:rgba(15,23,42,.82); backdrop-filter:blur(8px); }
+        #storan-guide-modal.is-visible { display:flex; }
+        #storan-guide-modal .guide-panel { width:min(100%,560px); max-height:92vh; overflow:auto; background:#fff; border:2.5px solid #111827; border-radius:20px; box-shadow:6px 6px 0 #111827; padding:14px; animation:modalIn .22s ease forwards; }
+        #storan-guide-modal video { display:block; width:100%; max-height:72vh; background:#0f172a; border-radius:12px; object-fit:contain; }
+        @media(max-width:480px) { #storan-guide-modal { padding:10px; } #storan-guide-modal .guide-panel { padding:10px; border-radius:16px; } }
+
+    
+        .reveal-item[data-gsap-reveal="1"] {
+            transition: none !important;
+            will-change: opacity, transform;
+        }
+        /* Feedback sentuh tetap terasa meski Motion CDN tidak tersedia. */
+        .neo-btn, .neo-card-hover { transform-origin: center; transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease; }
+        .neo-btn:active { transform: translateY(2px) scale(.975); }
+        .neo-card-hover:active { transform: translateY(-2px) scale(.992); }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        @media (prefers-reduced-motion: reduce) {
+            .neo-btn, .neo-card-hover { transition: none !important; }
+        }
+
+
+        /* Leaderboard Rank SVG Sparkle & Sheen Animations */
+        @keyframes goldTrophyGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 2px rgba(250, 204, 21, 0.7)) drop-shadow(0 0 6px rgba(245, 158, 11, 0.45));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 4px rgba(254, 240, 138, 0.95)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.85));
+                transform: scale(1.04);
+            }
+        }
+        @keyframes goldStarTwinkle {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.55) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.22) rotate(22deg);
+            }
+        }
+        @keyframes goldShimmerSweep {
+            0% {
+                transform: translateX(-26px) skewX(-20deg);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.9;
+            }
+            65% {
+                transform: translateX(28px) skewX(-20deg);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(28px) skewX(-20deg);
+                opacity: 0;
+            }
+        }
+        @keyframes bronzeMedalSubtleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 1px rgba(205, 127, 50, 0.25));
+            }
+            50% {
+                filter: drop-shadow(0 0 3px rgba(217, 119, 6, 0.45));
+            }
+        }
+        @keyframes bronzeStarSubtle {
+            0%, 100% {
+                opacity: 0.2;
+                transform: scale(0.75);
+            }
+            50% {
+                opacity: 0.72;
+                transform: scale(1);
+            }
+        }
+        .lb-top1-trophy {
+            animation: goldTrophyGlow 2.1s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .lb-top1-star-1 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.45s ease-in-out infinite;
+        }
+        .lb-top1-star-2 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.75s ease-in-out 0.45s infinite;
+        }
+        .lb-top1-star-3 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.6s ease-in-out 0.9s infinite;
+        }
+        .lb-top1-star-4 {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: goldStarTwinkle 1.9s ease-in-out 0.25s infinite;
+        }
+        .lb-top1-sheen {
+            animation: goldShimmerSweep 2.6s ease-in-out infinite;
+        }
+        .lb-top2-medal {
+            animation: bronzeMedalSubtleGlow 3.6s ease-in-out infinite;
+        }
+        .lb-top2-star {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: bronzeStarSubtle 3.2s ease-in-out infinite;
+        }
+
+        /* Leaderboard Card Background Styles (Top 1 Gold Sparkle + Stars, Top 2 Subtle Bronze, Top 3 Matte Brown) */
+        @keyframes lbCardGoldShimmer {
+            0% {
+                transform: translateX(-140%) skewX(-22deg);
+            }
+            55%, 100% {
+                transform: translateX(260%) skewX(-22deg);
+            }
+        }
+        @keyframes lbCardGoldPulse {
+            0%, 100% {
+                box-shadow: 3px 3px 0 #111827, 0 0 8px rgba(250, 204, 21, 0.45);
+            }
+            50% {
+                box-shadow: 3px 3px 0 #111827, 0 0 16px rgba(245, 158, 11, 0.78), inset 0 0 14px rgba(255, 251, 235, 0.75);
+            }
+        }
+        @keyframes lbCardStarTwinkle {
+            0%, 100% {
+                opacity: 0.22;
+                transform: scale(0.55) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(22deg);
+            }
+        }
+        @keyframes lbCardBronzeShimmer {
+            0% {
+                transform: translateX(-150%) skewX(-20deg);
+            }
+            65%, 100% {
+                transform: translateX(270%) skewX(-20deg);
+            }
+        }
+        .lb-card-top1 {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 28%, #FACC15 62%, #F59E0B 100%) !important;
+            animation: lbCardGoldPulse 2.3s ease-in-out infinite;
+        }
+        .lb-card-top1::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 38%;
+            height: 140%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.78) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbCardGoldShimmer 2.7s ease-in-out infinite;
+            z-index: 0;
+        }
+        .lb-card-top1 > * {
+            position: relative;
+            z-index: 1;
+        }
+        .lb-card-stars {
+            position: absolute !important;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0 !important;
+        }
+        .lb-card-star {
+            position: absolute;
+            transform-origin: center;
+        }
+        .lb-card-star-a {
+            top: 5px;
+            left: 44%;
+            width: 12px;
+            height: 12px;
+            animation: lbCardStarTwinkle 1.5s ease-in-out infinite;
+        }
+        .lb-card-star-b {
+            bottom: 6px;
+            left: 55%;
+            width: 10px;
+            height: 10px;
+            animation: lbCardStarTwinkle 1.85s ease-in-out 0.4s infinite;
+        }
+        .lb-card-star-c {
+            top: 7px;
+            right: 88px;
+            width: 13px;
+            height: 13px;
+            animation: lbCardStarTwinkle 1.65s ease-in-out 0.8s infinite;
+        }
+        .lb-card-star-d {
+            bottom: 5px;
+            right: 76px;
+            width: 9px;
+            height: 9px;
+            animation: lbCardStarTwinkle 1.95s ease-in-out 0.2s infinite;
+        }
+        .lb-card-star-e {
+            top: 50%;
+            left: 63%;
+            width: 11px;
+            height: 11px;
+            animation: lbCardStarTwinkle 1.7s ease-in-out 1.1s infinite;
+        }
+        .lb-card-top2 {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 35%, #E7A977 75%, #D6925C 100%) !important;
+        }
+        .lb-card-top2::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: 0;
+            width: 34%;
+            height: 140%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbCardBronzeShimmer 4.5s ease-in-out infinite;
+            z-index: 0;
+        }
+        .lb-card-top2 > * {
+            position: relative;
+            z-index: 1;
+        }
+        .lb-card-top3 {
+            background: #D2B49C !important;
+        }
+
+        /* Cartoon 3D Leaderboard Board Container (Non-plain vibrant background, subtle sheen, twinkling stars) */
+        @keyframes lbBoardSheen {
+            0% {
+                transform: translateX(-160%) skewX(-22deg);
+            }
+            60%, 100% {
+                transform: translateX(280%) skewX(-22deg);
+            }
+        }
+        @keyframes lbBoardStarTwinkle {
+            0%, 100% {
+                opacity: 0.25;
+                transform: scale(0.6) rotate(0deg);
+            }
+            50% {
+                opacity: 0.95;
+                transform: scale(1.18) rotate(24deg);
+            }
+        }
+        @keyframes lbBoardFloatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(-6deg);
+            }
+            50% {
+                transform: translateY(-3px) rotate(4deg);
+            }
+        }
+        .lb-board-3d {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 12% 10%, rgba(254, 240, 138, 0.85) 0%, rgba(254, 240, 138, 0) 42%),
+                radial-gradient(circle at 88% 16%, rgba(167, 243, 208, 0.85) 0%, rgba(167, 243, 208, 0) 45%),
+                radial-gradient(circle at 82% 88%, rgba(186, 230, 253, 0.78) 0%, rgba(186, 230, 253, 0) 46%),
+                radial-gradient(circle at 16% 86%, rgba(221, 214, 254, 0.7) 0%, rgba(221, 214, 254, 0) 44%),
+                linear-gradient(155deg, #FFFDF5 0%, #FEF9C3 42%, #ECFDF5 100%) !important;
+            border: 3px solid #111827 !important;
+            border-radius: 24px !important;
+            box-shadow:
+                0 6px 0 #111827,
+                6px 10px 0 rgba(17, 24, 39, 0.92),
+                inset 0 4px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -5px 0 rgba(245, 158, 11, 0.24) !important;
+        }
+        .lb-board-3d::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(17, 24, 39, 0.065) 1.4px, transparent 1.4px);
+            background-size: 16px 16px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .lb-board-3d::after {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 34%;
+            height: 130%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbBoardSheen 4.8s ease-in-out infinite;
+            z-index: 0;
+        }
+        .lb-board-3d > * {
+            position: relative;
+            z-index: 1;
+        }
+        .lb-board-decor {
+            position: absolute !important;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0 !important;
+        }
+        .lb-board-star {
+            position: absolute;
+            transform-origin: center;
+        }
+        .lb-board-star-1 {
+            top: 10px;
+            left: 48%;
+            width: 15px;
+            height: 15px;
+            animation: lbBoardStarTwinkle 2.1s ease-in-out infinite;
+        }
+        .lb-board-star-2 {
+            top: 14px;
+            right: 62px;
+            width: 13px;
+            height: 13px;
+            animation: lbBoardStarTwinkle 2.5s ease-in-out 0.5s infinite;
+        }
+        .lb-board-star-3 {
+            bottom: 12px;
+            left: 16px;
+            width: 14px;
+            height: 14px;
+            animation: lbBoardStarTwinkle 2.3s ease-in-out 0.9s infinite;
+        }
+        .lb-board-star-4 {
+            bottom: 10px;
+            right: 20px;
+            width: 16px;
+            height: 16px;
+            animation: lbBoardStarTwinkle 2.6s ease-in-out 0.3s infinite;
+        }
+        .lb-board-star-5 {
+            top: 54px;
+            left: 14px;
+            width: 11px;
+            height: 11px;
+            animation: lbBoardStarTwinkle 2.2s ease-in-out 1.2s infinite;
+        }
+        .lb-board-star-6 {
+            top: 56px;
+            right: 14px;
+            width: 12px;
+            height: 12px;
+            animation: lbBoardStarTwinkle 2.4s ease-in-out 0.7s infinite;
+        }
+        .lb-header-badge-3d {
+            background: #FFFFFF !important;
+            border: 2.5px solid #111827 !important;
+            box-shadow: 0 3px 0 #111827, 3px 4px 0 #111827, inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+            animation: none !important;
+            transform: none !important;
+        }
+
+        /* Global Lively Website Backgrounds (Subtle Dot/Grid Texture + Floating Pastel Aura + Twinkling Stars) */
+        @keyframes siteBgDrift {
+            0% {
+                background-position: 0 0, 0 0, 0% 0%, 100% 100%, 50% 50%;
+            }
+            50% {
+                background-position: 16px 16px, 16px 16px, 6% 4%, 94% 96%, 52% 48%;
+            }
+            100% {
+                background-position: 32px 32px, 32px 32px, 0% 0%, 100% 100%, 50% 50%;
+            }
+        }
+        @keyframes siteDotsDrift {
+            0% {
+                background-position: 0 0, 0% 0%, 100% 100%;
+            }
+            100% {
+                background-position: 20px 20px, 4% 3%, 96% 97%;
+            }
+        }
+        .bg-neo-grid {
+            background-color: #FFFDF7;
+            background-image:
+                linear-gradient(to right, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 24, 39, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 12% 14%, rgba(92, 230, 160, 0.24) 0%, rgba(92, 230, 160, 0) 38%),
+                radial-gradient(circle at 88% 22%, rgba(254, 240, 138, 0.34) 0%, rgba(254, 240, 138, 0) 40%),
+                radial-gradient(circle at 50% 88%, rgba(186, 230, 253, 0.24) 0%, rgba(186, 230, 253, 0) 42%);
+            background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%, 100% 100%;
+            animation: siteBgDrift 24s linear infinite;
+        }
+        .bg-neo-dots {
+            background-color: #FFFDF9;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.085) 1.35px, transparent 1.35px),
+                radial-gradient(circle at 14% 18%, rgba(254, 240, 138, 0.26) 0%, rgba(254, 240, 138, 0) 40%),
+                radial-gradient(circle at 86% 80%, rgba(167, 243, 208, 0.26) 0%, rgba(167, 243, 208, 0) 42%);
+            background-size: 20px 20px, 100% 100%, 100% 100%;
+            animation: siteDotsDrift 22s linear infinite;
+        }
+        .site-ambient-sky {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .site-ambient-star {
+            position: absolute;
+            transform-origin: center;
+            opacity: 0.45;
+            animation: lbBoardStarTwinkle 3.2s ease-in-out infinite;
+        }
+
+        /* Global Cartoon 3D Box Containers (Preserving Each Box's Original Background Color) */
+        .neo-card:not(.lb-board-3d) {
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #111827;
+            border-radius: 22px;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.045) 1.15px, transparent 1.15px),
+                linear-gradient(165deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%, rgba(17, 24, 39, 0.035) 100%);
+            background-size: 16px 16px, 100% 100%;
+            box-shadow:
+                0 5px 0 #111827,
+                5px 8px 0 rgba(17, 24, 39, 0.92),
+                inset 0 3px 0 rgba(255, 255, 255, 0.88),
+                inset 0 -4px 0 rgba(17, 24, 39, 0.07);
+        }
+        .neo-card:not(.lb-board-3d)::after {
+            content: "";
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 30%;
+            height: 130%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: lbBoardSheen 6.5s ease-in-out infinite;
+            z-index: 0;
+        }
+        .neo-card:not(.lb-board-3d) > * {
+            position: relative;
+            z-index: 1;
+        }
+        .neo-card.neo-card-hover:not(.lb-board-3d):hover {
+            transform: translate(-2px, -3px);
+            box-shadow:
+                0 7px 0 #111827,
+                7px 11px 0 rgba(17, 24, 39, 0.95),
+                inset 0 3px 0 rgba(255, 255, 255, 0.95),
+                inset 0 -4px 0 rgba(17, 24, 39, 0.08);
+        }
+
+        .neo-card-sm:not(.lb-card-top1):not(.lb-card-top2):not(.lb-card-top3) {
+            position: relative;
+            overflow: hidden;
+            border: 2.5px solid #111827;
+            border-radius: 16px;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+                linear-gradient(170deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%, rgba(17, 24, 39, 0.03) 100%);
+            background-size: 14px 14px, 100% 100%;
+            box-shadow:
+                0 3px 0 #111827,
+                3px 5px 0 rgba(17, 24, 39, 0.9),
+                inset 0 2px 0 rgba(255, 255, 255, 0.85),
+                inset 0 -3px 0 rgba(17, 24, 39, 0.06);
+        }
+
+        .neo-box-inner {
+            position: relative;
+            border: 2px solid #111827;
+            border-radius: 15px;
+            background-image:
+                radial-gradient(rgba(17, 24, 39, 0.038) 1px, transparent 1px),
+                linear-gradient(175deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 60%, rgba(17, 24, 39, 0.025) 100%);
+            background-size: 14px 14px, 100% 100%;
+            box-shadow:
+                0 2px 0 #111827,
+                2px 3px 0 rgba(17, 24, 39, 0.85),
+                inset 0 2px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        /* Global Cartoon 3D Button & Profile Menu Shimmer Animations */
+        @keyframes neoBtnSheen {
+            0% {
+                transform: translateX(-160%) skewX(-22deg);
+            }
+            55%, 100% {
+                transform: translateX(280%) skewX(-22deg);
+            }
+        }
+        .neo-btn {
+            position: relative;
+            overflow: hidden;
+            border: 2.5px solid #111827;
+            border-radius: 15px;
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 52%, rgba(17, 24, 39, 0.08) 100%);
+            box-shadow:
+                0 4px 0 #111827,
+                4px 6px 0 rgba(17, 24, 39, 0.92),
+                inset 0 2px 0 rgba(255, 255, 255, 0.72),
+                inset 0 -3px 0 rgba(17, 24, 39, 0.12);
+        }
+        .neo-btn::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 36%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: neoBtnSheen 3.8s ease-in-out infinite;
+            z-index: 0;
+        }
+        .neo-btn > * {
+            position: relative;
+            z-index: 1;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-1px, -2px);
+            box-shadow:
+                0 5px 0 #111827,
+                5px 8px 0 rgba(17, 24, 39, 0.95),
+                inset 0 2px 0 rgba(255, 255, 255, 0.85),
+                inset 0 -3px 0 rgba(17, 24, 39, 0.14);
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 3px);
+            box-shadow:
+                0 1px 0 #111827,
+                1px 2px 0 #111827;
+        }
+        .neo-btn:disabled::after {
+            animation: none;
+            opacity: 0;
+        }
+        /* Stagger shimmer timing across Profile Settings buttons so they shimmer rhythmically */
+        #view-profil .neo-btn:nth-of-type(1)::after { animation-delay: 0s; }
+        #view-profil .neo-btn:nth-of-type(2)::after { animation-delay: 0.55s; }
+        #view-profil .neo-btn:nth-of-type(3)::after { animation-delay: 1.1s; }
+        #view-profil .neo-btn:nth-of-type(4)::after { animation-delay: 1.65s; }
+        #view-profil .neo-btn:nth-of-type(5)::after { animation-delay: 2.2s; }
+        #view-profil .neo-btn::after {
+            animation-duration: 3.1s;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.68) 50%, rgba(255,255,255,0) 100%);
+        }
+        /* Shimmer on active navigation buttons, badges, and promo close button */
+        .sidebar-nav-btn.sidebar-active,
+        .btn-nav.nav-active,
+        .neo-badge {
+            position: relative;
+            overflow: hidden;
+        }
+        .sidebar-nav-btn.sidebar-active::after,
+        .btn-nav.nav-active::after,
+        .neo-badge::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 36%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: neoBtnSheen 4.2s ease-in-out infinite;
+        }
+        /* Shimmer on Profile Avatar Badge & inner boxes inside Profile Settings */
+        #view-profil .neo-card > .w-20.h-20 {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 0 #111827, 4px 6px 0 #111827, inset 0 2px 0 rgba(255,255,255,0.85);
+        }
+        #view-profil .neo-card > .w-20.h-20::after,
+        #view-profil .neo-box-inner::after {
+            content: "";
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 36%;
+            height: 150%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+            animation: neoBtnSheen 3.5s ease-in-out infinite;
+        }
+        #view-profil .neo-box-inner {
+            overflow: hidden;
+        }
     </style>
+
+    <style>
+        /* Critical startup rule: loading overlay can always be dismissed even if Tailwind/CDN fails. */
+        #screen-loading.hidden { display: none !important; }
+    </style>
+    <!-- Motion libraries are loaded asynchronously after the page becomes interactive. -->
+
 </head>
 <body class="bg-white text-ink antialiased selection:bg-mint selection:text-ink">
+    <div class="site-ambient-sky" aria-hidden="true">
+        <svg class="site-ambient-star" style="top: 9%; left: 6%; width: 15px; height: 15px; animation-delay: 0s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 18%; right: 8%; width: 14px; height: 14px; animation-delay: 0.7s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 42%; left: 3%; width: 12px; height: 12px; animation-delay: 1.4s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#BAE6FD" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 56%; right: 4%; width: 15px; height: 15px; animation-delay: 0.4s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FEF08A" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 76%; left: 7%; width: 13px; height: 13px; animation-delay: 1.1s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#DDD6FE" stroke="#111827" stroke-width="1.2"/></svg>
+        <svg class="site-ambient-star" style="top: 85%; right: 9%; width: 14px; height: 14px; animation-delay: 1.8s;" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.2"/></svg>
+    </div>
+
+    <!-- VIDEO PANDUAN SISTEM STORAN -->
+    <div id="storan-guide-modal" role="dialog" aria-modal="true" aria-labelledby="storan-guide-title" onclick="if(event.target===this) closeStoranGuide()">
+        <div class="guide-panel">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <div>
+                    <h2 id="storan-guide-title" class="text-lg font-extrabold text-ink">Bagaimana Sistem Storan?</h2>
+                    <p class="text-xs font-semibold text-gray-500">Tonton panduan singkat GmailKu.</p>
+                </div>
+                <button type="button" onclick="closeStoranGuide()" class="neo-btn neo-btn-white w-10 h-10 p-0 shrink-0" aria-label="Tutup video panduan">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <video id="storan-guide-video" controls playsinline preload="metadata">
+                <source src="1001047821.mp4" type="video/mp4">
+                Browser Anda tidak mendukung pemutaran video.
+            </video>
+            <p class="text-[11px] text-gray-500 font-medium mt-3">Pastikan koneksi internet stabil agar video dapat diputar dengan lancar.</p>
+        </div>
+    </div>
 
     <!-- TOAST CONTAINER -->
     <div id="toast-container" aria-live="polite"></div>
+    <!-- LIVE ACTIVITY NOTIFICATIONS -->
+    <div id="live-activity-container" class="relative z-40 w-full" aria-live="polite" aria-atomic="true"></div>
 
     <!-- ========================================== -->
     <!-- BLOCKED ACCOUNT SCREEN                     -->
@@ -540,6 +1193,11 @@
 
                 <!-- Desktop Auth Buttons -->
                 <div class="hidden md:flex items-center gap-3">
+                    <button type="button" onclick="openStoranGuide()" class="neo-btn neo-btn-butter px-4 py-2 text-sm" aria-haspopup="dialog" aria-controls="storan-guide-modal">Bagaimana Sistem Storan?</button>
+                    <a id="app-download-nav" href="https://sfl.gl/Y38e" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-butter px-4 py-2 text-sm inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+                        Download Aplikasi
+                    </a>
                     <button type="button" onclick="switchScreen('screen-login')" class="neo-btn neo-btn-white px-5 py-2 text-sm">Login</button>
                     <button type="button" onclick="switchScreen('screen-signup')" class="neo-btn neo-btn-mint px-5 py-2 text-sm">Daftar</button>
                 </div>
@@ -553,6 +1211,10 @@
 
             <!-- Mobile Drawer -->
             <div id="landing-mobile-menu" class="hidden md:hidden border-t-2 border-ink bg-cream px-4 py-4 space-y-3">
+                <a id="app-download-mobile" href="https://sfl.gl/Y38e" target="_blank" rel="noopener noreferrer" onclick="closeLandingMenu()" class="neo-btn neo-btn-butter w-full justify-center inline-flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+                    Download Aplikasi Version
+                </a>
                 <a href="#landing-hero" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Beranda</a>
                 <a href="#landing-about" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Tentang Kami</a>
                 <a href="#landing-features" onclick="closeLandingMenu()" class="block py-2 px-3 rounded-xl font-bold hover:bg-white border-2 border-transparent hover:border-ink">Fitur</a>
@@ -581,11 +1243,11 @@
                     </div>
 
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.1]">
-                        Setor Akun Gmail Lebih Rapi, Pantau Saldo &amp; Tarik ke <span class="inline-block bg-mint px-2.5 py-0.5 border-2 border-ink rounded-xl shadow-[3px_3px_0_#111827]">DANA</span>
+                        Setoran Akun Gmail Lebih Praktis, Hasilkan Saldo &amp; Tarik ke <span class="inline-block bg-mint px-2.5 py-0.5 border-2 border-ink rounded-xl shadow-[3px_3px_0_#111827]">DANA</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-gray-700 font-medium max-w-2xl leading-relaxed">
-                        GmailKu adalah platform manajemen storan Gmail dengan sistem pencatatan otomatis, dompet saldo terintegrasi, verifikasi OTP email, serta penarikan ke akun DANA yang diproses secara transparan oleh admin.
+                        GmailKu adalah platform storan Gmail amanah nomor #1 serta penarikan ke akun DANA yang diproses secara transparan 100%.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -595,6 +1257,16 @@
                         </button>
                         <button type="button" onclick="switchScreen('screen-login')" class="neo-btn neo-btn-white px-7 py-3.5 text-base">
                             <span>Login Akun</span>
+                        </button>
+                        <a id="app-download-btn" href="https://sfl.gl/Y38e" target="_blank" rel="noopener noreferrer" class="neo-btn neo-btn-butter px-7 py-3.5 text-base inline-flex items-center justify-center gap-2 basis-full w-fit mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
+                            <span>Download Aplikasi Version</span>
+                        </a>
+                    </div>
+
+                    <div class="pt-3">
+                        <button type="button" onclick="openStoranGuide()" class="neo-btn neo-btn-butter w-full sm:w-auto px-6 py-3 text-sm" aria-haspopup="dialog" aria-controls="storan-guide-modal">
+                            Bagaimana Sistem Storan?
                         </button>
                     </div>
 
@@ -615,9 +1287,9 @@
                 </div>
 
                 <!-- Flat Vector Illustration (SVG) -->
-                <div class="lg:col-span-5">
+                <div class="lg:col-span-5 relative">
+                    <div class="absolute -top-4 -right-3 z-20 neo-badge bg-butter text-ink">New Website</div>
                     <div class="neo-card p-5 sm:p-6 bg-white relative">
-                        <div class="absolute -top-4 -right-3 neo-badge bg-butter text-ink">New Website</div>
                         <svg viewBox="0 0 420 340" class="w-full h-auto" role="img" aria-label="Ilustrasi platform GmailKu">
                             <!-- Background pastel cards -->
                             <rect x="20" y="24" width="380" height="292" rx="22" fill="#FFFDF7" stroke="#111827" stroke-width="3"/>
@@ -730,11 +1402,19 @@
         <section id="landing-info" class="bg-neo-dots py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
                 <!-- Leaderboard Bulanan -->
-                <div class="lg:col-span-5 neo-card p-6 bg-white space-y-4 reveal-item">
+                <div class="lg:col-span-5 neo-card lb-board-3d p-6 space-y-4 reveal-item">
+                    <div class="lb-board-decor" aria-hidden="true">
+                        <svg class="lb-board-star lb-board-star-1" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-2" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-3" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-4" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-5" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#BAE6FD" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-6" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                    </div>
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-butter border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center">
-                                <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4zM7 6H3v2a4 4 0 004 4M17 6h4v2a4 4 0 01-4 4"/></svg>
+                            <div class="w-11 h-11 rounded-xl lb-header-badge-3d flex items-center justify-center shrink-0">
+                                <svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hdrPubGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="hdrPubGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#hdrPubGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#hdrPubGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#hdrPubGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>
                             </div>
                             <div>
                                 <h3 class="text-xl font-extrabold text-ink">Top Leaderboard</h3>
@@ -835,7 +1515,13 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                     <span>Beranda</span>
                 </button>
-                <span class="neo-badge bg-mintLight text-ink">Masuk Akun</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openStoranGuide()" class="neo-btn neo-btn-mint px-3 py-2 text-[11px] sm:text-xs" aria-haspopup="dialog" aria-controls="storan-guide-modal">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v11a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 17.5v-11z"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 9 5 3-5 3V9z"/></svg>
+                        <span>Bagaimana Sistem Storan?</span>
+                    </button>
+                    <span class="neo-badge bg-mintLight text-ink hidden sm:inline-flex">Masuk Akun</span>
+                </div>
             </div>
 
 
@@ -1033,7 +1719,7 @@
     <!-- ========================================== -->
     <!-- 6. MAIN SAAS DASHBOARD (AFTER LOGIN)       -->
     <!-- ========================================== -->
-    <div id="app-content" class="hidden min-h-screen bg-creamSoft flex flex-col lg:flex-row gk-soft-scene">
+    <div id="app-content" class="hidden min-h-screen bg-neo-grid flex flex-col lg:flex-row gk-soft-scene">
 
         <!-- DESKTOP SIDEBAR -->
         <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-white border-r-[2.5px] border-ink sticky top-0 h-screen p-5 justify-between z-30">
@@ -1124,6 +1810,9 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
                         <span>Wallet</span>
                     </button>
+                    <button type="button" onclick="openStoranGuide()" aria-label="Bagaimana Sistem Storan?" title="Bagaimana Sistem Storan?" class="neo-btn neo-btn-mint w-11 h-11 p-0" aria-haspopup="dialog" aria-controls="storan-guide-modal">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path stroke-linecap="round" stroke-linejoin="round" d="m10 8 6 4-6 4V8z"/></svg>
+                    </button>
                     <button type="button" onclick="navigateTo('mail')" aria-label="Buka Mail" class="relative neo-btn neo-btn-white w-11 h-11 p-0">
                         <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
                         <span id="mail-unread-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold border-2 border-ink flex items-center justify-center">0</span>
@@ -1168,11 +1857,19 @@
                     </div>
 
                     <!-- LEADERBOARD TOP PENARIKAN BULANAN -->
-                    <section id="monthly-withdraw-leaderboard" class="neo-card p-5 sm:p-6 bg-white space-y-4">
+                    <section id="monthly-withdraw-leaderboard" class="neo-card lb-board-3d p-5 sm:p-6 space-y-4">
+                    <div class="lb-board-decor" aria-hidden="true">
+                        <svg class="lb-board-star lb-board-star-1" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-2" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-3" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#5CE6A0" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-4" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FDE047" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-5" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#BAE6FD" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                        <svg class="lb-board-star lb-board-star-6" viewBox="0 0 20 20" fill="none"><path d="M10 1.5l2.1 5.4L17.5 9l-5.4 2.1L10 16.5l-2.1-5.4L2.5 9l5.4-2.1L10 1.5Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                    </div>
                             <div class="flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-11 h-11 rounded-xl bg-butter border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center shrink-0">
-                                        <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8H8L7 4Z"/><path d="M7 6H3v2a4 4 0 0 0 4 4M17 6h4v2a4 4 0 0 1-4 4M9 4V2h6v2"/><path d="m10 8 2 2 2-2"/></svg>
+                                    <div class="w-11 h-11 rounded-xl lb-header-badge-3d flex items-center justify-center shrink-0">
+                                        <svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="hdrDashGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="hdrDashGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#hdrDashGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#hdrDashGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#hdrDashGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>
                                     </div>
                                     <div class="min-w-0">
                                         <h3 class="truncate text-lg font-extrabold text-ink">Top Leaderboard</h3>
@@ -1557,8 +2254,8 @@
     <!-- MODALS (NOTIFICATION, CONFIRM, EDIT, INFO) -->
     <!-- ========================================== -->
     <div id="game-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm hidden">
-        <div class="neo-card w-full max-w-sm p-6 text-center modal-enter relative bg-white mt-6">
-            <div id="modal-icon-container" class="w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3">
+        <div class="neo-card w-full max-w-sm p-6 text-center modal-enter relative bg-white">
+            <div id="modal-icon-container" class="w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5">
                 <svg id="modal-icon" class="w-7 h-7 text-ink" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -1665,12 +2362,48 @@
         // BOT V1: khusus notifikasi Form Storan (konfigurasi yang sudah ada).
         const TELEGRAM_CONFIG = { BOT_TOKEN: "9028131357:AAGzPfqG_RUgBVLaTpVwITjA4-Ww-s_0JxU", CHAT_ID: "8874242457" };
 
-        // BOT V2: khusus notifikasi permintaan Withdraw.
-        const TELEGRAM_CONFIG_V2 = { BOT_TOKEN: "8715967513:AAEa4RctNsASN_iQQ2jEH6s0NuL3z6F-gaE", CHAT_ID: "8958615183" };
+        // BOT V2: satu bot mengirim notifikasi Withdraw ke dua akun Telegram.
+        // Ganti GANTI_CHAT_ID_KEDUA dengan Chat ID akun Telegram kedua.
+        const TELEGRAM_CONFIG_V2 = {
+            BOT_TOKEN: "8715967513:AAEa4RctNsASN_iQQ2jEH6s0NuL3z6F-gaE",
+            CHAT_IDS: ["8958615183", "8874242457"]
+        };
 
         const APP_PIN_VALID = "sgsg1122";
 
         // UI Helpers: Toast, Confirm Modal, Mobile Landing Drawer & Scroll Reveal
+        async function copyDanaNumber(value) {
+            const number = String(value || '').replace(/[^0-9]/g, '');
+            if (!number) return showToast('Nomor DANA tidak tersedia.', 'error');
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(number);
+                } else {
+                    const field = document.createElement('textarea');
+                    field.value = number;
+                    field.setAttribute('readonly', '');
+                    field.style.position = 'fixed';
+                    field.style.opacity = '0';
+                    document.body.appendChild(field);
+                    field.select();
+                    const copied = document.execCommand('copy');
+                    field.remove();
+                    if (!copied) throw new Error('copy-failed');
+                }
+                showToast('Nomor DANA ' + number + ' berhasil disalin.', 'success');
+            } catch (_) {
+                showToast('Gagal menyalin nomor DANA. Coba lagi.', 'error');
+            }
+        }
+
+        function setCopyableDanaNumber(elementId, value) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const number = String(value || '').replace(/[^0-9]/g, '');
+            if (!number) { el.textContent = '-'; return; }
+            el.innerHTML = `<button type="button" class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 -mr-2 font-extrabold text-ink hover:bg-mint/40 active:scale-95 transition" aria-label="Salin nomor DANA ${number}" title="Klik untuk menyalin nomor DANA" onclick="copyDanaNumber(this.dataset.number)" data-number="${number}"><span>${number}</span><svg aria-hidden="true" class="w-3.5 h-3.5 text-mintDeep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>`;
+        }
+
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -1730,7 +2463,43 @@
         }
 
         function initScrollReveal() {
-            const els = document.querySelectorAll('.reveal-item');
+            const els = Array.from(document.querySelectorAll('.reveal-item'));
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) {
+                els.forEach(el => el.classList.add('is-revealed'));
+                return;
+            }
+
+            if (window.gsap && window.ScrollTrigger) {
+                gsap.registerPlugin(ScrollTrigger);
+                els.forEach((el, index) => {
+                    if (el.dataset.gsapReveal === '1') return;
+                    el.dataset.gsapReveal = '1';
+                    gsap.fromTo(el,
+                        { autoAlpha: 0, y: 42, scale: 0.985, filter: 'blur(4px)' },
+                        {
+                            autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)',
+                            duration: 0.88, delay: Math.min((index % 4) * 0.055, 0.16),
+                            ease: 'power3.out', clearProps: 'filter,transform',
+                            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+                        }
+                    );
+                });
+
+                // Ilustrasi hero bergerak perlahan mengikuti scroll, bukan hanya fade-in.
+                const heroArt = document.querySelector('#landing-hero .lg\:col-span-5 > div');
+                if (heroArt && !heroArt.dataset.gsapParallax) {
+                    heroArt.dataset.gsapParallax = '1';
+                    gsap.to(heroArt, {
+                        y: -42, ease: 'none',
+                        scrollTrigger: { trigger: '#landing-hero', start: 'top top', end: 'bottom top', scrub: 0.8 }
+                    });
+                }
+                ScrollTrigger.refresh();
+                return;
+            }
+
+            // Fallback jika CDN animasi tidak dapat dimuat.
             if (!('IntersectionObserver' in window)) {
                 els.forEach(el => el.classList.add('is-revealed'));
                 return;
@@ -1746,7 +2515,6 @@
             els.forEach(el => obs.observe(el));
         }
 
-        // JADWAL MARKET: Senin-Jumat 06:00-17:00 WIB; Sabtu-Minggu tutup.
         function isMarketOpenNow() {
             const parts = new Intl.DateTimeFormat('en-GB', {
                 timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
@@ -2339,36 +3107,66 @@
             });
         }
 
-        window.onload = function() {
-            initScrollReveal();
-            startLoadingScreen();
-        };
+        let gmailkuStartupStarted = false;
+        let gmailkuSessionCheckStarted = false;
+        let gmailkuLoadingInterval = null;
+
+        function finishGmailKuStartup() {
+            if (gmailkuSessionCheckStarted) return;
+            gmailkuSessionCheckStarted = true;
+            if (gmailkuLoadingInterval) clearInterval(gmailkuLoadingInterval);
+            const screen = document.getElementById('screen-loading');
+            const bar = document.getElementById('loading-bar');
+            if (bar) bar.style.width = '100%';
+            if (screen) screen.classList.add('hidden');
+            window.dispatchEvent(new Event('gmailku:app-ready'));
+            try {
+                const result = checkUserSession();
+                if (result && typeof result.catch === 'function') {
+                    result.catch(error => console.error('Pemeriksaan sesi gagal:', error));
+                }
+            } catch (error) {
+                console.error('Gagal memeriksa sesi:', error);
+            }
+        }
 
         function startLoadingScreen() {
+            if (gmailkuStartupStarted) return;
+            gmailkuStartupStarted = true;
             const bar = document.getElementById('loading-bar');
             let progress = 0;
-            const interval = setInterval(() => {
-                progress += 25;
+            gmailkuLoadingInterval = setInterval(() => {
+                progress = Math.min(progress + 25, 100);
                 if (bar) bar.style.width = progress + '%';
                 if (progress >= 100) {
-                    clearInterval(interval);
-                    setTimeout(() => {
-                        document.getElementById('screen-loading')?.classList.add('hidden');
-                        checkUserSession();
-                    }, 300);
+                    clearInterval(gmailkuLoadingInterval);
+                    setTimeout(finishGmailKuStartup, 220);
                 }
-            }, 140);
+            }, 110);
+            // Safety net: startup must never depend on an external CDN or a window load event.
+            setTimeout(finishGmailKuStartup, 2400);
+        }
+
+        // Start as soon as HTML is parsed; do not wait for external scripts, images or CDN requests.
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                initScrollReveal();
+                startLoadingScreen();
+            }, { once: true });
+        } else {
+            initScrollReveal();
+            startLoadingScreen();
         }
 
         let landingLeaderboardChannel = null;
 
         function renderLeaderboardRowsHtml(rows) {
             const medal = (rank) => rank === 1
-                ? '<svg class="h-6 w-6 text-amber-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3Zm-2 2H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top1-trophy" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="pubGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="pubGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient><clipPath id="pubCupClip"><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z"/></clipPath></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#pubGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#pubGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#pubGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#pubCupClip)"><rect class="lb-top1-sheen" x="8" y="4" width="6.5" height="22" fill="#FFFFFF" opacity="0.85"/></g><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top1-star-1" d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path class="lb-top1-star-2" d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path class="lb-top1-star-3" d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path class="lb-top1-star-4" d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>'
                 : rank === 2
-                ? '<svg class="h-6 w-6 text-gray-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top2-medal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="pubBronzeDisc" x1="9" y1="12" x2="27" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDBA74"/><stop offset="38%" stop-color="#CD7F32"/><stop offset="78%" stop-color="#A0522D"/><stop offset="100%" stop-color="#D97706"/></linearGradient><linearGradient id="pubBronzeInner" x1="12" y1="15" x2="24" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#0284C7" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#0369A1" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#D97706" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="url(#pubBronzeDisc)" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="url(#pubBronzeInner)" stroke="#7C2D12" stroke-width="1.1"/><path d="M12.6 17.5a7.3 7.3 0 0 1 6.8-2.2" stroke="#FFEDD5" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#FFEDD5" stroke="#7C2D12" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top2-star" d="M29.2 12.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FDE68A" stroke="#B45309" stroke-width="0.5"/></svg>'
                 : rank === 3
-                ? '<svg class="h-6 w-6 text-orange-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#78716C" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#57534E" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#6B3E26" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="#7C4A2D" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="#633820" stroke="#452312" stroke-width="1.2"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#A47148" stroke="#3E1F0F" stroke-width="0.9" stroke-linejoin="round"/></svg>'
                 : `<span class="text-sm font-extrabold text-ink">${rank}</span>`;
 
             return rows.map((row, index) => {
@@ -2376,13 +3174,15 @@
                 const name = safeText(row.username || row.full_name || row.payout_name || row.name || 'Pengguna');
                 const dana = safeText(row.dana_masked || maskLeaderboardDana(row.dana_no || row.dana_number || row.payout_number));
                 const totalWithdrawal = Number(row.total_withdrawal || row.total_amount || row.amount || 0);
-                const cardBg = rank === 1 ? 'bg-butter/60' : rank === 2 ? 'bg-cream' : 'bg-mintLight/60';
+                const cardBg = rank === 1 ? 'lb-card-top1' : rank === 2 ? 'lb-card-top2' : rank === 3 ? 'lb-card-top3' : 'bg-cream';
+                const cardStars = rank === 1 ? '<div class="lb-card-stars" aria-hidden="true"><svg class="lb-card-star lb-card-star-a" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-b" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-c" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-d" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-e" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FEF08A" stroke="#92400E" stroke-width="0.9"/></svg></div>' : '';
                 return `<div class="neo-card-sm ${cardBg} flex items-center gap-3 px-3.5 py-3">
+                    ${cardStars}
                     <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white border-2 border-ink">${medal(rank)}</div>
                     <div class="min-w-0 flex-1">
                         <div class="truncate text-xs font-extrabold text-ink">${name}</div>
                         <div class="mt-0.5 text-[11px] font-bold tracking-wider text-gray-600">${dana}</div>
-                        <div class="mt-0.5 text-xs font-extrabold text-mintDeep">Total penarikan: ${formatRupiah(totalWithdrawal)}</div>
+                        <div class="mt-0.5 text-xs font-extrabold text-emerald-900">Total penarikan: ${formatRupiah(totalWithdrawal)}</div>
                     </div>
                     <div class="neo-badge bg-white text-ink shrink-0">TOP ${rank}</div>
                 </div>`;
@@ -2618,6 +3418,7 @@
 
         async function handleLogout() {
             if (walletRealtimeChannel) { await supabaseClient.removeChannel(walletRealtimeChannel); walletRealtimeChannel=null; }
+            if (liveActivityChannel) { await supabaseClient.removeChannel(liveActivityChannel); liveActivityChannel=null; }
             if (banRealtimeChannel) {
                 await supabaseClient.removeChannel(banRealtimeChannel).catch(() => {});
                 banRealtimeChannel = null;
@@ -2656,7 +3457,7 @@
 
             document.getElementById('profile-fullname-display').innerText = currentUser.fullName;
             document.getElementById('profile-username-display').innerText = currentUser.username;
-            document.getElementById('profile-dana-no').innerText = currentUser.danaNo;
+            setCopyableDanaNumber('profile-dana-no', currentUser.danaNo);
             document.getElementById('profile-dana-name').innerText = currentUser.danaName;
 
             const adminButton = document.getElementById('btn-open-admin');
@@ -2667,6 +3468,7 @@
             updateStats();
             renderDashboardRecent();
             ensureWalletMailRealtime();
+            ensureLiveActivityRealtime();
             refreshMailUnreadCount();
             loadWalletData();
             loadMonthlyWithdrawalLeaderboard();
@@ -2733,7 +3535,7 @@
             const count = parseInt(countInput) || 0;
 
             document.getElementById('receipt-count').innerText = `${count} Gmail`;
-            document.getElementById('receipt-dana-no').innerText = currentUser ? currentUser.danaNo : '-';
+            setCopyableDanaNumber('receipt-dana-no', currentUser ? currentUser.danaNo : '');
             document.getElementById('receipt-dana-name').innerText = currentUser ? currentUser.danaName : '-';
 
             const now = new Date();
@@ -2825,6 +3627,13 @@ ${lines.join('\n')}
 Nomor Dana: ${currentUser.danaNo}
 Nama Dana: ${currentUser.danaName}
 Tanggal: ${nowStr}`;
+            // Tombol salin hanya berlaku untuk daftar Gmail pada form storan ini.
+            const storanReplyMarkup = {
+                inline_keyboard: [[{
+                    text: '📋 Salin Semua Gmail',
+                    copy_text: { text: lines.join('\n') }
+                }]]
+            };
 
             let telegramSuccess = false;
 
@@ -2836,7 +3645,8 @@ Tanggal: ${nowStr}`;
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             chat_id: TELEGRAM_CONFIG.CHAT_ID,
-                            text: messageText
+                            text: messageText,
+                            reply_markup: storanReplyMarkup
                         })
                     });
                     const data = await res.json();
@@ -2866,6 +3676,15 @@ Tanggal: ${nowStr}`;
                 };
 
                 userHistory.unshift(newTransaction);
+                // Catat aktivitas tanpa menyimpan alamat Gmail atau data pembayaran ke feed publik.
+                try {
+                    const { error: activityError } = await supabaseClient.from('live_activity_notifications').insert({
+                        user_id: currentUser.id,
+                        activity_type: 'storan',
+                        item_count: count
+                    });
+                    if (activityError) console.warn('Feed live storan belum tersimpan:', activityError.message);
+                } catch (activityError) { console.warn('Feed live storan:', activityError); }
                 const historyKey = `gmailku_history_${currentUser.username}`;
                 try { localStorage.setItem(historyKey, JSON.stringify(userHistory)); } catch (_) {}
 
@@ -3016,7 +3835,7 @@ Tanggal: ${nowStr}`;
             const amount = Math.max(0, Math.floor(Number(document.getElementById('wallet-withdraw-amount')?.value || 0)));
             const put = (id, value) => { const el=document.getElementById(id); if(el) el.textContent=value; };
             put('withdraw-receipt-amount', formatRupiah(amount));
-            put('withdraw-receipt-number', currentUser?.danaNo || '-');
+            setCopyableDanaNumber('withdraw-receipt-number', currentUser?.danaNo || '');
             put('withdraw-receipt-name', currentUser?.danaName || '-');
             put('withdraw-receipt-date', new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}));
         }
@@ -3074,24 +3893,26 @@ Tanggal: ${nowStr}`;
                 return;
             }
             const medal = (rank) => rank === 1
-                ? '<svg class="h-6 w-6 text-amber-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3Zm-2 2H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top1-trophy" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="dashGoldBody" x1="6" y1="4" x2="30" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFBEB"/><stop offset="22%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="85%" stop-color="#D97706"/><stop offset="100%" stop-color="#FACC15"/></linearGradient><linearGradient id="dashGoldBase" x1="10" y1="25" x2="26" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#D97706"/><stop offset="100%" stop-color="#92400E"/></linearGradient><clipPath id="dashCupClip"><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z"/></clipPath></defs><path d="M10.6 8.5H7.2a2.7 2.7 0 0 0-2.7 2.7v1.3a5.2 5.2 0 0 0 5.2 5.2h1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M25.4 8.5h3.4a2.7 2.7 0 0 1 2.7 2.7v1.3a5.2 5.2 0 0 1-5.2 5.2h-1.2" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#FBBF24"/><path d="M15.8 22.3h4.4v3.4h-4.4z" fill="url(#dashGoldBase)" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="11.2" y="25.7" width="13.6" height="3.3" rx="1.4" fill="url(#dashGoldBase)" stroke="#111827" stroke-width="1.8"/><rect x="9.2" y="29" width="17.6" height="3.5" rx="1.5" fill="#B45309" stroke="#111827" stroke-width="1.8"/><path d="M10.5 6.5h15l-1.3 10.2a6.2 6.2 0 0 1-12.4 0L10.5 6.5Z" fill="url(#dashGoldBody)" stroke="#111827" stroke-width="2" stroke-linejoin="round"/><g clip-path="url(#dashCupClip)"><rect class="lb-top1-sheen" x="8" y="4" width="6.5" height="22" fill="#FFFFFF" opacity="0.85"/></g><path d="M13 8.8c0 3.2.5 6.2 1.6 8.2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round" opacity="0.9"/><path d="M18 10.5l1.05 2.15 2.35.34-1.7 1.66.4 2.35L18 15.88l-2.1 1.12.4-2.35-1.7-1.66 2.35-.34L18 10.5Z" fill="#FFFBEB" stroke="#92400E" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top1-star-1" d="M5.2 2.2l.75 2.05L8 5l-2.05.75L5.2 7.8l-.75-2.05L2.4 5l2.05-.75L5.2 2.2Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.6"/><path class="lb-top1-star-2" d="M30.8 2.4l.75 2.05L33.6 5.2l-2.05.75-.75 2.05-.75-2.05L28 5.2l2.05-.75.75-2.05Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.6"/><path class="lb-top1-star-3" d="M4.5 20.5l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FEF08A" stroke="#D97706" stroke-width="0.5"/><path class="lb-top1-star-4" d="M31.5 19.8l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z" fill="#FFFFFF" stroke="#F59E0B" stroke-width="0.5"/></svg>'
                 : rank === 2
-                ? '<svg class="h-6 w-6 text-gray-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7 lb-top2-medal" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="dashBronzeDisc" x1="9" y1="12" x2="27" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDBA74"/><stop offset="38%" stop-color="#CD7F32"/><stop offset="78%" stop-color="#A0522D"/><stop offset="100%" stop-color="#D97706"/></linearGradient><linearGradient id="dashBronzeInner" x1="12" y1="15" x2="24" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#B45309"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#0284C7" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#0369A1" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#D97706" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="url(#dashBronzeDisc)" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="url(#dashBronzeInner)" stroke="#7C2D12" stroke-width="1.1"/><path d="M12.6 17.5a7.3 7.3 0 0 1 6.8-2.2" stroke="#FFEDD5" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#FFEDD5" stroke="#7C2D12" stroke-width="0.85" stroke-linejoin="round"/><path class="lb-top2-star" d="M29.2 12.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55.55-1.45Z" fill="#FDE68A" stroke="#B45309" stroke-width="0.5"/></svg>'
                 : rank === 3
-                ? '<svg class="h-6 w-6 text-orange-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM5 5H2v2a5 5 0 0 0 5 5V9a3 3 0 0 1-2-4Zm14 0h3v2a5 5 0 0 1-5 5V9a3 3 0 0 0 2-4ZM9 16h6v2H9zm-2 4h10v2H7z"/></svg>'
+                ? '<svg class="h-7 w-7" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M11 4.5h4.6l2.4 7.2-3.4 1.3L11 4.5Z" fill="#78716C" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><path d="M25 4.5h-4.6L18 11.7l3.4 1.3L25 4.5Z" fill="#57534E" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/><rect x="15.3" y="10.8" width="5.4" height="3.2" rx="1.2" fill="#6B3E26" stroke="#111827" stroke-width="1.6"/><circle cx="18" cy="22.5" r="9.5" fill="#7C4A2D" stroke="#111827" stroke-width="2"/><circle cx="18" cy="22.5" r="6.7" fill="#633820" stroke="#452312" stroke-width="1.2"/><path d="M18 18.2l1.15 2.35 2.6.38-1.88 1.83.44 2.59L18 24.12l-2.31 1.23.44-2.59-1.88-1.83 2.6-.38L18 18.2Z" fill="#A47148" stroke="#3E1F0F" stroke-width="0.9" stroke-linejoin="round"/></svg>'
                 : `<span class="text-sm font-extrabold text-ink">${rank}</span>`;
             list.innerHTML = rows.map((row, index) => {
                 const rank = Number(row.rank_no || row.position || row.rank || index + 1);
                 const name = safeText(row.username || row.full_name || 'Pengguna');
                 const dana = safeText(row.dana_masked || maskLeaderboardDana(row.dana_no || row.payout_number));
                 const totalWithdrawal = Number(row.total_withdrawal || row.total_amount || 0);
-                const cardBg = rank === 1 ? 'bg-butter/60' : rank === 2 ? 'bg-cream' : 'bg-mintLight/60';
+                const cardBg = rank === 1 ? 'lb-card-top1' : rank === 2 ? 'lb-card-top2' : rank === 3 ? 'lb-card-top3' : 'bg-cream';
+                const cardStars = rank === 1 ? '<div class="lb-card-stars" aria-hidden="true"><svg class="lb-card-star lb-card-star-a" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-b" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-c" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFBEB" stroke="#B45309" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-d" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FFFFFF" stroke="#D97706" stroke-width="0.9"/></svg><svg class="lb-card-star lb-card-star-e" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#FEF08A" stroke="#92400E" stroke-width="0.9"/></svg></div>' : '';
                 return `<div class="neo-card-sm ${cardBg} flex items-center gap-3 px-3.5 py-3">
+                    ${cardStars}
                     <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white border-2 border-ink">${medal(rank)}</div>
                     <div class="min-w-0 flex-1">
                         <div class="truncate text-xs font-extrabold text-ink">${name}</div>
                         <div class="mt-0.5 text-[11px] font-bold tracking-wider text-gray-600">${dana}</div>
-                        <div class="mt-0.5 text-xs font-extrabold text-mintDeep">Total: ${formatRupiah(totalWithdrawal)}</div>
+                        <div class="mt-0.5 text-xs font-extrabold text-emerald-900">Total: ${formatRupiah(totalWithdrawal)}</div>
                     </div>
                     <div class="neo-badge bg-white text-ink shrink-0">TOP ${rank}</div>
                 </div>`;
@@ -3113,29 +3934,53 @@ Tanggal: ${nowStr}`;
 
         async function sendWithdrawTelegramV2(amount) {
             const cfg = TELEGRAM_CONFIG_V2;
-            if (!cfg?.BOT_TOKEN || !cfg?.CHAT_ID) return false;
+            const chatIds = (Array.isArray(cfg?.CHAT_IDS) ? cfg.CHAT_IDS : [cfg?.CHAT_ID])
+                .map(id => String(id || '').trim())
+                .filter(id => id && !id.startsWith('GANTI_'));
+
+            if (!cfg?.BOT_TOKEN || cfg.BOT_TOKEN.startsWith('GANTI_') || chatIds.length === 0) {
+                console.warn('Konfigurasi Telegram Withdraw belum lengkap.');
+                return false;
+            }
 
             const dateText = new Date().toLocaleString('id-ID', {
                 timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short'
             });
             const messageText =
-`Nomor Dana: ${currentUser.danaNo}
+`PERMINTAAN WITHDRAW GMAILKU
+
+Nomor Dana: ${currentUser.danaNo}
 Atas Nama: ${currentUser.danaName}
 Jumlah: ${formatRupiah(amount)}
 Tanggal: ${dateText}`;
 
-            try {
-                const response = await fetch(`https://api.telegram.org/bot${cfg.BOT_TOKEN}/sendMessage`, {
+            const withdrawalReplyMarkup = {
+                inline_keyboard: [[{
+                    text: '📋 Salin Nomor DANA',
+                    copy_text: { text: String(currentUser.danaNo || '').replace(/[^0-9]/g, '') }
+                }]]
+            };
+            const telegramUrl = `https://api.telegram.org/bot${cfg.BOT_TOKEN}/sendMessage`;
+            const results = await Promise.allSettled(chatIds.map(async (chatId) => {
+                const response = await fetch(telegramUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ chat_id: cfg.CHAT_ID, text: messageText })
+                    body: JSON.stringify({ chat_id: chatId, text: messageText, reply_markup: withdrawalReplyMarkup })
                 });
                 const result = await response.json();
-                return Boolean(response.ok && result.ok);
-            } catch (error) {
-                console.error('Telegram Bot V2 Withdraw Error:', error);
-                return false;
-            }
+                if (!response.ok || !result.ok) {
+                    throw new Error(result.description || `Telegram gagal untuk chat ${chatId}`);
+                }
+                return true;
+            }));
+
+            const successCount = results.filter(result => result.status === 'fulfilled').length;
+            results.forEach((result, index) => {
+                if (result.status === 'rejected') {
+                    console.error(`Telegram Withdraw gagal ke akun ${index + 1}:`, result.reason);
+                }
+            });
+            return successCount === chatIds.length;
         }
 
         async function requestWalletWithdrawal() {
@@ -3183,7 +4028,14 @@ Tanggal: ${dateText}`;
             if(badge){badge.textContent=text;badge.classList.toggle('hidden',unread===0);}
             const sideBadge=document.getElementById('mail-unread-badge-sidebar');
             if(sideBadge){sideBadge.textContent=text;sideBadge.classList.toggle('hidden',unread===0);}
-            if(list) list.innerHTML = data?.length ? data.map(m=>`<article class="neo-card p-5 space-y-2 bg-white"><div class="flex items-start justify-between gap-2"><b class="text-sm font-extrabold text-ink">${safeText(m.title)}</b><span class="neo-badge ${m.is_read?'bg-gray-100 text-gray-500':'bg-mint text-ink'}">${m.is_read?'DIBACA':'BARU'}</span></div><p class="text-xs sm:text-sm text-gray-700 font-medium whitespace-pre-line">${safeText(m.body)}</p><div class="flex items-center justify-between pt-2 border-t border-gray-100"><span class="text-[11px] font-bold text-gray-500">${safeText(new Date(m.created_at).toLocaleString('id-ID'))}</span><button type="button" onclick="markUserMailRead('${m.id}')" class="text-xs font-extrabold text-mintDeep hover:underline">Tandai dibaca</button></div></article>`).join('') : renderGkEmptyState('Belum ada pesan', 'Notifikasi dan informasi terbaru akan muncul di sini.', 'default');
+            if(list) list.innerHTML = data?.length ? data.map(m=>{
+                // Ubah karakter literal \\n / \\r menjadi baris baru, lalu tampilkan dengan whitespace-pre-line.
+                const mailBody = String(m.body ?? '')
+                    .replace(/\\r\\n/g, '\n')
+                    .replace(/\\n|\\r/g, '\n')
+                    .replace(/\r\n?/g, '\n');
+                return `<article class="neo-card p-5 space-y-3 bg-white"><div class="flex items-start justify-between gap-2"><b class="text-sm font-extrabold text-ink">${safeText(m.title)}</b><span class="neo-badge ${m.is_read?'bg-gray-100 text-gray-500':'bg-mint text-ink'}">${m.is_read?'DIBACA':'BARU'}</span></div><p class="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed whitespace-pre-line break-words">${safeText(mailBody)}</p><div class="flex items-center justify-between pt-3 border-t border-gray-100"><span class="text-[11px] font-bold text-gray-500">${safeText(new Date(m.created_at).toLocaleString('id-ID'))}</span><button type="button" onclick="markUserMailRead('${m.id}')" class="text-xs font-extrabold text-mintDeep hover:underline">Tandai dibaca</button></div></article>`;
+            }).join('') : renderGkEmptyState('Belum ada pesan', 'Notifikasi dan informasi terbaru akan muncul di sini.', 'default');
             await supabaseClient.from('user_mail').update({is_read:true}).eq('user_id',currentUser.id).eq('is_read',false);
         }
         async function markUserMailRead(id) { await supabaseClient.from('user_mail').update({is_read:true}).eq('id',id).eq('user_id',currentUser.id); await loadUserMail(); }
@@ -3272,6 +4124,99 @@ Tanggal: ${dateText}`;
             await loadAdminWithdrawals();
             await loadMonthlyWithdrawalLeaderboard();
         }
+        // LIVE ACTIVITY: storan aktif 24 jam (ditampilkan pukul 06.00-17.00 WIB),
+        // withdrawal aktif 30 hari. Data feed tidak memuat Gmail / nomor DANA.
+        let liveActivityChannel = null;
+        let liveActivityItems = [];
+        let liveActivitySeen = new Set();
+        let liveActivityRotateTimer = null;
+        let liveActivityIndex = 0;
+        let liveActivityLastFetch = 0;
+
+        function getWibParts(date = new Date()) {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+                timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+            }).formatToParts(date);
+            const values = Object.fromEntries(parts.map(p => [p.type,p.value]));
+            return { hour:Number(values.hour), minute:Number(values.minute) };
+        }
+        function isStoranLiveWindow() {
+            const {hour} = getWibParts();
+            return hour >= 6 && hour < 17;
+        }
+        function liveActivityIsFresh(item, now = Date.now()) {
+            const created = new Date(item.created_at).getTime();
+            if (!Number.isFinite(created)) return false;
+            const age = now - created;
+            if (item.activity_type === 'withdrawal') return age >= 0 && age <= 30 * 24 * 60 * 60 * 1000;
+            if (item.activity_type === 'storan') return age >= 0 && age <= 24 * 60 * 60 * 1000 && isStoranLiveWindow();
+            return false;
+        }
+        function liveActivityMessage(item) {
+            const isWithdrawal = item.activity_type === 'withdrawal';
+            const time = new Date(item.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'});
+            return isWithdrawal
+                ? `Penarikan berhasil diproses • ${formatRupiah(item.amount)} • ${time} WIB`
+                : `Storan Gmail baru dikirim • ${Number(item.item_count || 0)} akun Gmail • ${time} WIB`;
+        }
+        function renderLiveActivity(item) {
+            const host = document.getElementById('live-activity-container');
+            if (!host) return;
+            const items = eligibleLiveActivityItems();
+            if (!items.length) { host.innerHTML = ''; return; }
+            const messages = items.map(liveActivityMessage);
+            const content = messages.join('　　 • 　　 ');
+            host.innerHTML = `<div class="live-activity-bar" role="status"><span class="live-activity-label">LIVE</span><div class="live-activity-viewport"><div class="live-activity-track"><span class="live-activity-copy-a"></span><span class="live-activity-copy-b" aria-hidden="true"></span></div></div></div>`;
+            host.querySelector('.live-activity-copy-a').textContent = content + '　　 • 　　 ';
+            host.querySelector('.live-activity-copy-b').textContent = content + '　　 • 　　 ';
+        }
+        function eligibleLiveActivityItems() {
+            return liveActivityItems.filter(item => liveActivityIsFresh(item));
+        }
+        function rotateLiveActivity() {
+            renderLiveActivity(eligibleLiveActivityItems()[0] || null);
+        }
+        async function loadLiveActivity(showLatest = false) {
+            if (!currentUser?.id || !supabaseClient || currentUser.isDemo) return;
+            const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+            const {data,error} = await supabaseClient.from('live_activity_notifications')
+                .select('id,activity_type,amount,item_count,created_at')
+                .gte('created_at', since).order('created_at',{ascending:false}).limit(150);
+            if (error) {
+                console.warn('Live activity belum tersedia. Jalankan SQL feed notifikasi:', error.message);
+                return;
+            }
+            liveActivityItems = Array.isArray(data) ? data : [];
+            liveActivityLastFetch = Date.now();
+            if (showLatest) {
+                const latest = eligibleLiveActivityItems()[0];
+                if (latest) renderLiveActivity(latest);
+            }
+        }
+        function handleIncomingLiveActivity(payload) {
+            const item = payload?.new;
+            if (!item?.id || liveActivitySeen.has(item.id)) return;
+            liveActivitySeen.add(item.id);
+            liveActivityItems.unshift(item);
+            liveActivityItems = liveActivityItems.slice(0,150);
+            if (liveActivityIsFresh(item)) renderLiveActivity(item);
+        }
+        function ensureLiveActivityRealtime() {
+            if (!currentUser?.id || !supabaseClient || currentUser.isDemo) return;
+            loadLiveActivity(true);
+            if (!liveActivityRotateTimer) liveActivityRotateTimer = setInterval(async () => {
+                if (document.hidden) return;
+                if (Date.now() - liveActivityLastFetch > 60000) await loadLiveActivity(false);
+                rotateLiveActivity();
+            }, 60000);
+            if (liveActivityChannel) return;
+            liveActivityChannel = supabaseClient.channel('gmailku-live-activity')
+                .on('postgres_changes',{event:'INSERT',schema:'public',table:'live_activity_notifications'},handleIncomingLiveActivity)
+                .subscribe(status => {
+                    if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') console.warn('Realtime notifikasi aktivitas:', status);
+                });
+        }
+
         function ensureWalletMailRealtime() {
             if(!currentUser?.id || walletRealtimeChannel) return;
             walletRealtimeChannel=supabaseClient.channel('wallet-'+currentUser.id)
@@ -3330,7 +4275,7 @@ Tanggal: ${dateText}`;
             if (error) { out.textContent = 'Gagal mencari: ' + error.message; return; }
             adminSearchResults = data || [];
             if (!adminSearchResults.length) { out.innerHTML = '<p class="text-gray-500 font-semibold">Tidak ada akun dengan nomor DANA tersebut.</p>'; return; }
-            out.innerHTML = adminSearchResults.map((u,i) => `<div class="neo-box-inner p-3 space-y-1.5 bg-cream"><div class="font-extrabold text-ink">${escapeAdminHtml(u.full_name)}</div><div>Nomor DANA: <b>${escapeAdminHtml(u.dana_no || u.dana_number)}</b></div><div>Nama DANA: ${escapeAdminHtml(u.dana_name)}</div><div class="break-all text-gray-600">User ID: ${escapeAdminHtml(u.id)}</div><button type="button" onclick="adminBanUser(${i})" class="neo-btn neo-btn-rose w-full py-2 text-xs mt-1">BANNED USER</button></div>`).join('');
+            out.innerHTML = adminSearchResults.map((u,i) => { const dana = String(u.dana_no || u.dana_number || '').replace(/[^0-9]/g, ''); return `<div class="neo-box-inner p-3 space-y-1.5 bg-cream"><div class="font-extrabold text-ink">${escapeAdminHtml(u.full_name)}</div><div class="flex items-center justify-between gap-2"><span>Nomor DANA:</span><button type="button" onclick="copyDanaNumber(this.dataset.number)" data-number="${dana}" class="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-extrabold text-ink hover:bg-mint/40" title="Klik untuk menyalin">${escapeAdminHtml(dana)} <span class="text-mintDeep">▢</span></button></div><div>Nama DANA: ${escapeAdminHtml(u.dana_name)}</div><div class="break-all text-gray-600">User ID: ${escapeAdminHtml(u.id)}</div><button type="button" onclick="adminBanUser(${i})" class="neo-btn neo-btn-rose w-full py-2 text-xs mt-1">BANNED USER</button></div>`; }).join('');
         }
 
         async function adminBanUser(index) {
@@ -3410,13 +4355,13 @@ Tanggal: ${dateText}`;
 
             if (iconContainer && iconSvg) {
                 if (type === 'success') {
-                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3';
+                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-mint border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5';
                     iconSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>`;
                 } else if (type === 'error') {
-                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-rosePastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3';
+                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-rosePastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5';
                     iconSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>`;
                 } else {
-                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-skyPastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center -mt-12 mb-3';
+                    iconContainer.className = 'w-14 h-14 mx-auto rounded-2xl bg-skyPastel border-2 border-ink shadow-[3px_3px_0_#111827] flex items-center justify-center mb-3.5';
                     iconSvg.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`;
                 }
             }
@@ -3534,6 +4479,153 @@ Tanggal: ${dateText}`;
             if (document.hidden) stopDailyPromoAutoplay();
             else if (document.getElementById('gmailku-daily-promo')?.classList.contains('is-visible')) startDailyPromoAutoplay();
         });
+
+        function openStoranGuide() {
+            const modal = document.getElementById('storan-guide-modal');
+            const video = document.getElementById('storan-guide-video');
+            if (!modal || !video) return;
+            modal.classList.add('is-visible');
+            document.body.style.overflow = 'hidden';
+            video.currentTime = 0;
+            const playAttempt = video.play();
+            if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+        }
+        function closeStoranGuide() {
+            const modal = document.getElementById('storan-guide-modal');
+            const video = document.getElementById('storan-guide-video');
+            if (video) { video.pause(); video.currentTime = 0; }
+            modal?.classList.remove('is-visible');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeStoranGuide();
+        });
     </script>
+
+
+    <!-- GmailKu animation runtime: all external animation libraries load without blocking startup. -->
+    <script>
+    (function () {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let heroPlayed = false;
+        let revealInitialized = false;
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+                script.onload = () => resolve(true);
+                script.onerror = () => reject(new Error('Tidak dapat memuat ' + src));
+                document.head.appendChild(script);
+            });
+        }
+
+        function playHeroIntro() {
+            if (heroPlayed || prefersReduced || !window.gsap) return;
+            const hero = document.querySelector('#landing-hero');
+            if (!hero) return;
+            heroPlayed = true;
+            const targets = hero.querySelectorAll('.neo-badge, h1, p, .neo-btn, svg, .neo-card');
+            window.gsap.fromTo(targets,
+                { autoAlpha: 0, y: 24, scale: 0.985 },
+                { autoAlpha: 1, y: 0, scale: 1, duration: 0.72, stagger: 0.055, ease: 'power3.out', clearProps: 'transform' }
+            );
+        }
+
+        function initLenis() {
+            if (prefersReduced || !window.Lenis || !window.gsap || window.gmailKuLenis) return;
+            try {
+                const lenis = new window.Lenis({
+                    autoRaf: false, duration: 1.05, smoothWheel: true,
+                    syncTouch: true, touchInertiaMultiplier: 1.15,
+                    wheelMultiplier: 0.9, anchors: true
+                });
+                window.gmailKuLenis = lenis;
+                if (window.ScrollTrigger) lenis.on('scroll', window.ScrollTrigger.update);
+                const tick = time => lenis.raf(time * 1000);
+                window.gsap.ticker.add(tick);
+                window.gsap.ticker.lagSmoothing(0);
+                window.addEventListener('pagehide', () => {
+                    window.gsap.ticker.remove(tick);
+                    lenis.destroy();
+                    window.gmailKuLenis = null;
+                }, { once: true });
+            } catch (error) { console.warn('Lenis gagal dimulai; memakai scroll bawaan:', error); }
+        }
+
+        function initGsapEffects() {
+            if (prefersReduced || !window.gsap) return;
+            if (window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
+            if (!revealInitialized) {
+                revealInitialized = true;
+                document.querySelectorAll('.reveal-item').forEach((el, index) => {
+                    if (el.dataset.gsapReveal === '1') return;
+                    el.dataset.gsapReveal = '1';
+                    window.gsap.fromTo(el,
+                        { autoAlpha: 0, y: 34, scale: 0.99 },
+                        { autoAlpha: 1, y: 0, scale: 1, duration: 0.72,
+                          delay: (index % 3) * 0.045, ease: 'power2.out', clearProps: 'transform',
+                          scrollTrigger: window.ScrollTrigger ? { trigger: el, start: 'top 90%', once: true } : undefined }
+                    );
+                });
+            }
+            const heroArt = document.querySelector('#landing-hero .gk-vector-wrap');
+            if (heroArt && window.ScrollTrigger && !heroArt.dataset.gsapParallax) {
+                heroArt.dataset.gsapParallax = '1';
+                window.gsap.to(heroArt, { y: -28, ease: 'none', scrollTrigger: {
+                    trigger: '#landing-hero', start: 'top top', end: 'bottom top', scrub: 0.7
+                }});
+            }
+            if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        }
+
+        function initMotionInteractions() {
+            const api = window.GmailKuMotion;
+            if (!api || !api.hover || !api.animate) return;
+            document.querySelectorAll('.neo-card-hover, #app-download-btn, #app-download-nav, #app-download-mobile, .neo-btn').forEach(el => {
+                if (el.dataset.motionBound === '1') return;
+                el.dataset.motionBound = '1';
+                api.hover(el,
+                    () => api.animate(el, { y: -4, scale: 1.015 }, { duration: 0.2, easing: 'ease-out' }),
+                    () => api.animate(el, { y: 0, scale: 1 }, { duration: 0.22, easing: 'ease-out' })
+                );
+            });
+        }
+
+        function onAppReady() { playHeroIntro(); }
+        window.addEventListener('gmailku:app-ready', onAppReady);
+        if (document.readyState !== 'loading') onAppReady();
+        else document.addEventListener('DOMContentLoaded', onAppReady, { once: true });
+
+        // Start external downloads after DOM is interactive. Failures are intentionally non-fatal.
+        const startLibraries = () => {
+            if (prefersReduced) return;
+            (async () => {
+                try {
+                    await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js');
+                    try { await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js'); } catch (e) { console.warn(e); }
+                    try { await loadScript('https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js'); } catch (e) { console.warn(e); }
+                    initGsapEffects();
+                    initLenis();
+                    playHeroIntro();
+                } catch (error) {
+                    console.warn('GSAP tidak tersedia; situs tetap berjalan dengan animasi CSS:', error);
+                }
+                try {
+                    const motion = await import('https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm');
+                    window.GmailKuMotion = motion;
+                    initMotionInteractions();
+                } catch (error) {
+                    console.warn('Motion tidak tersedia; interaksi bawaan tetap aktif:', error);
+                }
+            })();
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startLibraries, { once: true });
+        else startLibraries();
+        window.addEventListener('resize', () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }, { passive: true });
+    })();
+    </script>
+
 </body>
 </html>
